@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1335363077660741513}
   m_Layer: 0
-  m_Name: Turtorial
+  m_Name: TurtorialManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 8194157181709564340}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.6911483, y: 1.9492587, z: 11.582446}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

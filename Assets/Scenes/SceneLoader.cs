@@ -5,14 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class SceneLoader : MonoBehaviour
 {
-    public SceneData sceneData;
+    [SerializeField] private TutorialManager tutorialManager;
 
     //Navigates the Player from one scene to another
     void OnTriggerEnter(Collider other)
     {   
-        // The contacted object navigates the player if (tutorial == done)
-
-        if (other.gameObject.CompareTag("Player"))
+        
+        if (other.gameObject.CompareTag("Player") && tutorialManager != null && !tutorialManager.IsTutorialActive())
         {
             SceneManager.LoadScene("MonsterPlaza");
         }

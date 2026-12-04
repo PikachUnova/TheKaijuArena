@@ -400,7 +400,7 @@ MonoBehaviour:
   attackTriggers:
   - {fileID: 6032487893374197148}
   - {fileID: 3392029728272051915}
-  detectionRange: 30
+  detectionRange: 500
   attackRange: 3
   rangedAttackRange: 0
   movementSpeed: 4

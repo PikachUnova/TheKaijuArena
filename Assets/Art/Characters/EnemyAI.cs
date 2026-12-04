@@ -30,7 +30,7 @@ public class EnemyAI : MonoBehaviour
     protected Animator animator;
     
     [Header("Movement")]
-    [SerializeField] protected float detectionRange = 20f;
+    [SerializeField] protected float detectionRange = 500f;
     [SerializeField] protected float attackRange = 2f;
     [SerializeField] protected float rangedAttackRange = 4f;
 

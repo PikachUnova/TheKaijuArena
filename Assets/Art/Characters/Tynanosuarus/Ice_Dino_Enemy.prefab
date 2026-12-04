@@ -1001,7 +1001,7 @@ MonoBehaviour:
   shootCooldown: 2
   aimDuration: 0.5
   minNumberOfShots: 1
-  maxNumberOfShots: 3
+  maxNumberOfShots: 2
 --- !u!54 &5814928693669328009
 Rigidbody:
   m_ObjectHideFlags: 0

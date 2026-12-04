@@ -824,8 +824,7 @@ MonoBehaviour:
   fireMuzzle: {fileID: 274153778492359185, guid: 40465dd4ddce14b879fff9e0d6db5ad9, type: 3}
   attackTriggers:
   - {fileID: 944732679676378701}
-  - {fileID: 0}
-  detectionRange: 20
+  detectionRange: 500
   attackRange: 2
   rangedAttackRange: 4
   movementSpeed: 4
@@ -834,14 +833,12 @@ MonoBehaviour:
   backJumpDistance: 6
   backJumpHeight: 1.5
   backJumpDuration: 0.5
-  enemyRenderer: {fileID: 8223914148737027600}
-  originalMaterial: {fileID: 2100000, guid: c418fad2df80c45209b14bdbf3d730db, type: 2}
-  frozenMaterial: {fileID: 2100000, guid: 5d90c5e6d79924629ad2b4507de2160a, type: 2}
   fallOnDefeat: 0
+  frozenMaterial: {fileID: 2100000, guid: 5d90c5e6d79924629ad2b4507de2160a, type: 2}
   shootCooldown: 2
   aimDuration: 0.5
   minNumberOfShots: 1
-  maxNumberOfShots: 3
+  maxNumberOfShots: 2
 --- !u!54 &5787269997678755860
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -877,11 +874,6 @@ Transform:
 --- !u!4 &7462622191443596851 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6483261719721106596, guid: b6e604344875847729e195251706ff56, type: 3}
-  m_PrefabInstance: {fileID: 4497305434405472919}
-  m_PrefabAsset: {fileID: 0}
---- !u!137 &8223914148737027600 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 5496807376900818055, guid: b6e604344875847729e195251706ff56, type: 3}
   m_PrefabInstance: {fileID: 4497305434405472919}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &8572392686095762262 stripped

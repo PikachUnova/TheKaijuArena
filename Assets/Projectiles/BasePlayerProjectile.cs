@@ -23,8 +23,8 @@ public class BasePlayerProjectile : MonoBehaviour
         if (other.gameObject.CompareTag("Enemy")) // Damage Enemy
         {
             EnemyHealth enemy = other.GetComponent<EnemyHealth>();
-            if (enemy.currentHealth <= 0) return; // Do nothing
-            
+            if (enemy == null || enemy.currentHealth <= 0) return; // Do nothing
+
             enemy.TakeDamage(attackPower);
 
             if (impact != null)

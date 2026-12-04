@@ -1198,7 +1198,7 @@ MonoBehaviour:
   fireMuzzle: {fileID: 8692085090048161404}
   attackTriggers:
   - {fileID: 5635357089854286851}
-  detectionRange: 20
+  detectionRange: 500
   attackRange: 2
   rangedAttackRange: 4
   movementSpeed: 4
