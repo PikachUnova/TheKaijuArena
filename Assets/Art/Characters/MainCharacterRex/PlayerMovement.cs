@@ -69,12 +69,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Freeze Effect")]
     private Renderer[] renderers;
     private Renderer[] filteredRenderers;
-
     private Material[] originalMaterials;
     [SerializeField] private Material frozenMaterial;
     private bool isFrozen = false;
-
-
 
     // Start is called before the first frame update
     void Start()
@@ -262,7 +259,6 @@ public class PlayerMovement : MonoBehaviour
         else
             isRunning = false;
     }
-
     void Jump()
     {
         if (isGrounded)

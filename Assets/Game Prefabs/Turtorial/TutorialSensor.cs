@@ -1,16 +1,48 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TutorialSensor : MonoBehaviour
 {
     [SerializeField] private TutorialManager tutorialManager;
+    private InputAction m_talkAction;
 
-    // Update is called once per frame
+    void Start()
+    {
+        m_talkAction = InputSystem.actions.FindAction("Talk");
+    }
+
     void Update()
     {
-        if (tutorialManager == null) return;
-        tutorialManager.RegisterAction(TutorialManager.TutorialAction.Movement);
-        tutorialManager.RegisterAction(TutorialManager.TutorialAction.CameraMovement);
-        tutorialManager.RegisterAction(TutorialManager.TutorialAction.Jump);
-        tutorialManager.RegisterAction(TutorialManager.TutorialAction.Attack);
+        if(m_talkAction.WasPressedThisFrame())
+            tutorialManager.NextStep();
+
+        // Check for player actions and notify the tutorial manager
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D))
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.Movement);
+        }
+        if (Input.GetAxis("Mouse X") != 0 || Input.GetAxis("Mouse Y") != 0)
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.CameraMovement);
+        }
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.Run);
+        }
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.Jump);
+        }
+        if (Input.GetMouseButtonDown(0)) // Left mouse button
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.Shoot);
+        }
+        if (Input.GetMouseButtonDown(1)) // Right mouse button
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.Aim);
+        }
+
+
+
     }
 }

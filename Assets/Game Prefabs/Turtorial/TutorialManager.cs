@@ -9,8 +9,10 @@ public class TutorialManager : MonoBehaviour
     {
         Movement,
         CameraMovement,
+        Run,
         Jump,
-        Attack
+        Shoot,
+        Aim
     }
 
     [Header("Tutorial UI")]
@@ -23,8 +25,10 @@ public class TutorialManager : MonoBehaviour
     {
         TutorialAction.Movement,
         TutorialAction.CameraMovement,
+        TutorialAction.Run,
         TutorialAction.Jump,
-        TutorialAction.Attack
+        TutorialAction.Shoot,
+        TutorialAction.Aim
     };
     private int currentStep = 0;
     private bool tutorialStarted = false;
@@ -84,16 +88,28 @@ public class TutorialManager : MonoBehaviour
                     "Move your mouse to look around.";
                 break;
 
+            case TutorialAction.Run:
+                tutorialTitle.text = "Run";
+                tutorialInstruction.text =
+                    "Press LEFT SHIFT to run.";
+                break;
+
             case TutorialAction.Jump:
                 tutorialTitle.text = "Jump";
                 tutorialInstruction.text =
                     "Press SPACEBAR to jump. Longer you hold the button, higher Rex will jump.";
                 break;
 
-            case TutorialAction.Attack:
-                tutorialTitle.text = "Attack";
+            case TutorialAction.Shoot:
+                tutorialTitle.text = "Shoot";
                 tutorialInstruction.text =
-                    "Press LEFT MOUSE BUTTON to attack.";
+                    "Press LEFT MOUSE BUTTON to shoot a fireball.";
+                break;
+
+            case TutorialAction.Aim:
+                tutorialTitle.text = "Aim";
+                tutorialInstruction.text =
+                    "Press RIGHT MOUSE BUTTON to aim.";
                 break;
         }
 
