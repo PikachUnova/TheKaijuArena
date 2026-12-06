@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &2254553626399038963
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.1576426
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.4689535
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.479246
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      propertyPath: m_Name
+      value: JuiceItem
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: -7954987016318405908, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6794984400380671169}
+  m_SourcePrefab: {fileID: 100100000, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+--- !u!1 &1068476706402758431 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -7954987016318405908, guid: b8305bef9b81b49bfaa0fcc68ddb16e5, type: 3}
+  m_PrefabInstance: {fileID: 2254553626399038963}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6794984400380671169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068476706402758431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c98c764e18b694018b4cdd57b8169d72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MaxWobble: 0.034
+  WobbleSpeed: 1
+  Recovery: 1

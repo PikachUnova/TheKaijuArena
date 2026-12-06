@@ -40,21 +40,26 @@ public class PlayerMovement : MonoBehaviour
     float turnSmoothTime = 0.1f;
     float turnSmoothVelocity;
     public CinemachineCamera freeLookCamera;  // Reference to the FreeLook Camera
-    public CinemachineCamera TPCamera;  // Reference to the Virtual Camera
-    private bool isAiming = false;
     public MultiAimConstraint aimConstraint;
     public Transform lookTarget;
+
+    [Header("Target Lock-On")]
+    [SerializeField] private float lockOnRange = 15f;
+    [SerializeField] private LayerMask lockOnLayers;
+
+    private Transform lockedTarget;
+    private Transform originalFreeLookTarget;
+    private bool isLockedOn = false;
 
     [Header("Attacks")]
     public GameObject [] attackTriggers;
     private TrailRenderer[] meleeRenderers;
 
     [Header("Dodging")]
-    [SerializeField] private float dodgeDistance = 6f;
+    [SerializeField] private float dodgeDistance = 5f;
     [SerializeField] private float dodgeDuration = 1f;
 
     [Header("Player Input")]
-    public InputActionAsset inputActions;
     private InputAction m_jumpAction;
     private InputAction m_sprintAction;
     private InputAction m_shootAction;
@@ -88,7 +93,8 @@ public class PlayerMovement : MonoBehaviour
         animator = GetComponent<Animator>();
         animator.SetFloat("MovementSpeed", 0f);
 
-        TPCamera.gameObject.SetActive(false);
+
+        originalFreeLookTarget = freeLookCamera.LookAt;
         
         m_jumpAction = InputSystem.actions.FindAction("Jump");
         m_sprintAction = InputSystem.actions.FindAction("Sprint");
@@ -108,9 +114,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Find all Renderers excluding particle system
         renderers = GetComponentsInChildren<Renderer>(true);
-        filteredRenderers = renderers
-        .Where(r => r.GetComponent<ParticleSystem>() == null)
-        .ToArray();
+        filteredRenderers = renderers.Where(r => r.GetComponent<ParticleSystem>() == null).ToArray();
         originalMaterials = new Material[filteredRenderers.Length];
 
         int i = 0;
@@ -148,32 +152,39 @@ public class PlayerMovement : MonoBehaviour
                 UIHandler.handler.SetPanelActive();
             }
             
-            Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset,
-                    transform.position.z);
+            Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);
             isGrounded = Physics.CheckSphere(spherePosition, groundCheckRadius, groundLayer, QueryTriggerInteraction.Ignore); // Update Grounded
 
-            if (m_aimAction.WasPressedThisFrame()) // Trigger Aiming
+            if (m_aimAction.WasPressedThisFrame())
             {
-                if (!isAiming)
-                {
-                    isAiming = true;
-                    LockCameraRotation(true);
-                    freeLookCamera.gameObject.SetActive(false);
-                    TPCamera.gameObject.SetActive(true);
-                }
+                if (isLockedOn)
+                    UnlockTarget();
                 else
-                {
-                    isAiming = false;
-                    LockCameraRotation(false);
-                    freeLookCamera.gameObject.SetActive(true);
-                    TPCamera.gameObject.SetActive(false);
-                }
+                    LockOnTarget();
             }
 
             AnimatePlayerMotion();
-            Move();
-            Jump(); 
-            Dodge();
+            if (!isLockedOn)
+            {
+                Move();
+                Jump(); 
+            }
+            else 
+            {
+                AimAtLockedTarget();
+                FaceLockedTarget();
+                MoveAim();
+                // Check whether the current enemy has been defeated.
+                if (lockedTarget == null || IsTargetDefeated(lockedTarget))
+                {
+                    SwitchToNextTarget();
+                }
+                if (IsMoving())
+                    Dodge();
+                else
+                    Jump();
+            }
+            
         }
         
         Fall(); 
@@ -181,41 +192,28 @@ public class PlayerMovement : MonoBehaviour
 
         if (isGrounded) // Speed does not change when midair
         {
-            if (isRunning && !isAiming) // Adjust speed when walking or running
-            {
+            if (isRunning) // Adjust speed when walking or running
                 moveSpeed = runSpeed;
-            }
             else
-            {
                 moveSpeed = walkSpeed;
-            }
         }
         OnSlopeSliding(); // Interact or Slide on steep surfaces
     }
 
     private void Move() // Move the player by changing position and/or angle
     {
-        if (!isAiming)
-        {
-            float moveX = Input.GetAxisRaw("Horizontal");
-            float moveZ = Input.GetAxisRaw("Vertical");
-            moveDirection = new Vector3(moveX, 0, moveZ).normalized;
+        float moveX = Input.GetAxisRaw("Horizontal");
+        float moveZ = Input.GetAxisRaw("Vertical");
+        moveDirection = new Vector3(moveX, 0, moveZ).normalized;
 
-            if (IsMoving())
-            {
-                float targetAngle = Mathf.Atan2(moveDirection.x, moveDirection.z) * Mathf.Rad2Deg + cam.eulerAngles.y;
-                float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
-                transform.rotation = Quaternion.Euler(0f, angle, 0f);
-
-                Vector3 moveDirectionAngle = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-                MoveOnSlope(moveDirectionAngle);
-                Run();
-            }
-        }
-        else
+        if (IsMoving())
         {
-            ShootAim();
-            MoveAim();
+            float targetAngle = Mathf.Atan2(moveDirection.x, moveDirection.z) * Mathf.Rad2Deg + cam.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 moveDirectionAngle = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            MoveOnSlope(moveDirectionAngle);
             Run();
         }
     }
@@ -301,20 +299,24 @@ public class PlayerMovement : MonoBehaviour
     {
         if(!isGrounded) return;
 
-        if (m_dodgeAction.WasPressedThisFrame())
-        {
-            animator.Play("Dodge");
-            StartCoroutine(Dodge(-transform.forward)); // back
-        }
-
         if (IsMoving())
         {
-            if (m_dodgeAction.WasPressedThisFrame() && Input.GetAxisRaw("Horizontal") < 0)
+            if (m_jumpAction.WasPressedThisFrame() && Input.GetAxisRaw("Vertical") > 0)
+            {
+                animator.Play("Dodge");
+                StartCoroutine(Dodge(transform.forward)); // front
+            }
+            if (m_jumpAction.WasPressedThisFrame() && Input.GetAxisRaw("Vertical") < 0)
+            {
+                animator.Play("Dodge");
+                StartCoroutine(Dodge(-transform.forward)); // back
+            }
+            if (m_jumpAction.WasPressedThisFrame() && Input.GetAxisRaw("Horizontal") < 0)
             {
                 StartCoroutine(Dodge(-transform.right)); // Left
                 animator.Play("Dodge");
             }
-            if (m_dodgeAction.WasPressedThisFrame()  && Input.GetAxisRaw("Horizontal") > 0)
+            if (m_jumpAction.WasPressedThisFrame()  && Input.GetAxisRaw("Horizontal") > 0)
             {
                 StartCoroutine(Dodge(transform.right)); // Right
                 animator.Play("Dodge");
@@ -347,7 +349,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (!IsMoving())
             SetLocomotive(0f);
-        else if ((IsMoving() && !isRunning) || isAiming)
+        else if ((IsMoving() && !isRunning) || isLockedOn)
             SetLocomotive(0.5f);
         else
             SetLocomotive(1f);
@@ -356,57 +358,6 @@ public class PlayerMovement : MonoBehaviour
     public void SetLocomotive(float magnitude)
     {
         animator.SetFloat("MovementSpeed", magnitude, .2f, Time.deltaTime);
-    }
-
-    public void ShootAim()
-    {
-        if (lookTarget != null)
-        {
-            float mouseX = Input.GetAxis("Mouse X");
-            float mouseY = Input.GetAxis("Mouse Y");
-
-            // Camera's right and up directions (ignore Z for up, ignore Y for right)
-            Vector3 cameraRight = Camera.main.transform.right;
-            Vector3 cameraUp = Camera.main.transform.up;
-
-            // Flatten the axes so lookTarget stays in the desired plane
-            cameraRight.y = 0;
-            cameraUp.z = 0;
-            cameraRight.Normalize();
-            cameraUp.Normalize();
-
-            // Move the lookTarget based on mouse input and camera axes
-            Vector3 moveDelta = cameraRight * mouseX + cameraUp * mouseY;
-            lookTarget.position += moveDelta * 10f * Time.deltaTime;
-
-            // Clamp relative to the initial local position 
-            Vector3 localPos = lookTarget.localPosition;
-            float minX = -10f, maxX = 10f;
-            float minY = -5f, maxY = 5f;
-            localPos.x = Mathf.Clamp(localPos.x, minX, maxX);
-            localPos.y = Mathf.Clamp(localPos.y, minY, maxY);
-            localPos.z = 5f; // Keep it in front of player
-            lookTarget.localPosition = localPos;
-        }
-    }
-
-    private void LockCameraRotation(bool lockRotation)
-    {
-        if (freeLookCamera != null)
-        {
-            var panTilt = freeLookCamera.GetComponent<CinemachinePanTilt>();
-            var inputAxisOwner = freeLookCamera.GetComponent<CinemachineInputAxisController>();
-
-            if (lockRotation)
-            {
-                if (inputAxisOwner != null) inputAxisOwner.enabled = false; // Disables camera rotation input
-            }
-            else
-            {
-                if (inputAxisOwner != null) inputAxisOwner.enabled = true; // Re-enables camera rotation input
-                StartCoroutine(SmoothlyResetLookTargetPosition());
-            }
-        }
     }
 
     private IEnumerator SmoothlyResetLookTargetPosition()
@@ -431,10 +382,6 @@ public class PlayerMovement : MonoBehaviour
         float moveX = Input.GetAxisRaw("Horizontal");
         float moveZ = Input.GetAxisRaw("Vertical");
 
-        // Rotate while aiming and hold SHIFT to lock rotation
-        if (Mathf.Abs(moveX) > 0.01f && !Input.GetKey(KeyCode.LeftShift))
-            transform.Rotate(Vector3.up, moveX * 180f * Time.deltaTime);
-        
         // Get the camera's forward and right directions
         Vector3 cameraForward = Camera.main.transform.forward;
         Vector3 cameraRight = Camera.main.transform.right;
@@ -445,7 +392,6 @@ public class PlayerMovement : MonoBehaviour
 
         cameraForward.Normalize();
         cameraRight.Normalize();
-
         moveDirection = (cameraForward * moveZ + cameraRight * moveX).normalized;
 
         if (IsMoving())
@@ -453,10 +399,117 @@ public class PlayerMovement : MonoBehaviour
         
     }
 
-    public void MoveLookTarget(float x, float y, float z) // Move looking point at the desired position
+    private bool IsTargetDefeated(Transform target)
     {
-        Vector3 targetPos = lookTarget.transform.localPosition + new Vector3(x, y, z);
-        lookTarget.transform.localPosition = targetPos;
+        if (target == null)
+            return true;
+
+        EnemyHealth targetHealth = target.GetComponentInChildren<EnemyHealth>();
+        return targetHealth == null || targetHealth.CheckCurrentHealth();
+    }
+
+    private Transform FindNearestValidTarget()
+    {
+        Collider[] targets = Physics.OverlapSphere(
+            transform.position,
+            lockOnRange,
+            lockOnLayers,
+            QueryTriggerInteraction.Collide
+        );
+
+        Transform nearestTarget = null;
+        float nearestDistance = lockOnRange;
+
+        foreach (Collider target in targets)
+        {
+            Transform targetRoot = target.transform.root;
+
+            // Ignore Rex.
+            if (targetRoot == transform.root)
+                continue;
+
+            // Check whether this target has EnemyHealth.
+            EnemyHealth targetHealth =
+                targetRoot.GetComponentInChildren<EnemyHealth>();
+
+            // Ignore defeated enemies, but allow objects without EnemyHealth.
+            if (targetHealth != null && targetHealth.CheckCurrentHealth())
+                continue;
+
+            float distance = Vector3.Distance(
+                transform.position,
+                targetRoot.position
+            );
+
+            Debug.Log("Detected lock-on candidate: " + targetRoot.name);
+
+            if (distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestTarget = targetRoot;
+            }
+        }
+
+        return nearestTarget;
+    }
+
+    private void SwitchToNextTarget()
+    {
+        lockedTarget = FindNearestValidTarget();
+
+        if (lockedTarget == null)
+        {
+            UnlockTarget();
+            Debug.Log("No other enemies nearby. Lock-on disabled.");
+            return;
+        }
+
+        freeLookCamera.LookAt = lockedTarget;
+        Debug.Log("Automatically switched target to: " + lockedTarget.name);
+    }
+
+    private void LockOnTarget()
+    {
+        lockedTarget = FindNearestValidTarget();
+
+        if (lockedTarget == null)
+        {
+            Debug.Log("No valid enemies nearby!");
+            return;
+        }
+
+        isLockedOn = true;
+        freeLookCamera.LookAt = lockedTarget;
+        Debug.Log("Locked onto: " + lockedTarget.name);
+    }
+
+    private void UnlockTarget()
+    {
+        isLockedOn = false;
+        lockedTarget = null;
+
+        // Restore original camera target.
+        freeLookCamera.LookAt = originalFreeLookTarget;
+        StartCoroutine(SmoothlyResetLookTargetPosition());
+        Debug.Log("Target unlocked!");
+    }
+
+    private void FaceLockedTarget()
+    {
+        if (!isLockedOn || lockedTarget == null) return;
+
+        Vector3 direction = lockedTarget.position - transform.position;
+        direction.y = 0f; // Ignore vertical differences.
+        if (direction.sqrMagnitude < 0.001f) return;
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Slerp(transform.rotation,targetRotation, 10f * Time.deltaTime);
+    }
+
+    void AimAtLockedTarget()
+    {
+        if (lockedTarget == null) return;
+        lookTarget.position = lockedTarget.position;
     }
 
     public bool IsMoving()
@@ -547,10 +600,6 @@ public class PlayerMovement : MonoBehaviour
                     UIHandler.handler.isUsingSpecial = true;
                     Time.timeScale = 1.0f;
                 }
-                else
-                {
-                    Debug.Log("Weird");
-                }
 
                 break;
             case 3:
@@ -600,9 +649,7 @@ public class PlayerMovement : MonoBehaviour
     {
         yield return new WaitForSeconds(time);
         if (isFrozen)
-        {
             Unfreeze();
-        }
     }
 
     public void Unfreeze()
