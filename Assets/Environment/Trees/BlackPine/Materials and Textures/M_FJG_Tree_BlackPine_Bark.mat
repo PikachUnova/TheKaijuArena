@@ -30,15 +30,15 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 0a2834e5564583a39b46010a1bb20ef9, type: 3}
+        m_Texture: {fileID: 2800000, guid: 122a07512657147fdae2caef0e0dca6a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ExtraTex:
-        m_Texture: {fileID: 2800000, guid: c292d8d42d8e0b1f3b374e8823eafd92, type: 3}
+        m_Texture: {fileID: 2800000, guid: 2269e03eeac784b138dc39e1dd68fe44, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 1d76607463607695f98cef183c0819f7, type: 3}
+        m_Texture: {fileID: 2800000, guid: dcd37cd3a95a445dd9451df65ef547b1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SubsurfaceTex:

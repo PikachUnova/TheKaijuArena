@@ -3502,7 +3502,6 @@ GameObject:
   - component: {fileID: 4624413708911649233}
   - component: {fileID: 1446604994035983513}
   - component: {fileID: 8532275861479039493}
-  - component: {fileID: 2880086540103455224}
   - component: {fileID: 6505030040113089052}
   - component: {fileID: 6722468675693909028}
   m_Layer: 5
@@ -3585,23 +3584,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
---- !u!114 &2880086540103455224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6289899253690787101}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!114 &6505030040113089052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5799,15 +5781,17 @@ MonoBehaviour:
   isGrounded: 1
   cam: {fileID: 2494824164290764033}
   freeLookCamera: {fileID: 8456660173229797072}
-  TPCamera: {fileID: 8390081066656887423}
   aimConstraint: {fileID: 2777769217374922049}
   lookTarget: {fileID: 6593104308094386412}
+  lockOnRange: 15
+  lockOnLayers:
+    serializedVersion: 2
+    m_Bits: 0
   attackTriggers:
   - {fileID: 8101909490825290350}
   - {fileID: 5340681847059791590}
   dodgeDistance: 6
   dodgeDuration: 0.4
-  inputActions: {fileID: -944628639613478452, guid: d54729f0fe5a04b6fa3bf55a6d180b96, type: 3}
   frozenMaterial: {fileID: 2100000, guid: 5d90c5e6d79924629ad2b4507de2160a, type: 2}
 --- !u!143 &5960257348803678144
 CharacterController:
