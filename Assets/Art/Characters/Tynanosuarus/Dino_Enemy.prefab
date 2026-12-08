@@ -824,6 +824,7 @@ MonoBehaviour:
   fireMuzzle: {fileID: 274153778492359185, guid: 40465dd4ddce14b879fff9e0d6db5ad9, type: 3}
   attackTriggers:
   - {fileID: 944732679676378701}
+  sfxIndex: 3
   detectionRange: 500
   attackRange: 2
   rangedAttackRange: 4

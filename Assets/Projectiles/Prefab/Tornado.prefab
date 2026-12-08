@@ -4866,11 +4866,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 16
-  attackPower: 6
+  attackPower: 4
   layerMask:
     serializedVersion: 2
     m_Bits: 0
   impact: {fileID: 0}
+  sfxIndex: 10
   initialDirection: {x: 0, y: -1, z: 0}
   initialSpeed: 3
   phase1Duration: 0.5

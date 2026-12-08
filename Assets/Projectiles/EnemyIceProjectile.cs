@@ -15,7 +15,7 @@ public class EnemyIceProjectile : BaseEnemyProjectile
             other.GetComponent<PlayerHealth>().TakeDamage(attackPower);
             if (impact != null)
                 Instantiate(impact, transform.position, transform.rotation);
-            AudioManager.audioManager.PlaySFX(2);
+            AudioManager.audioManager.PlaySFX(sfxIndex);
             IceParticles();
             Destroy(this.gameObject);
         }
@@ -23,7 +23,7 @@ public class EnemyIceProjectile : BaseEnemyProjectile
         {
             if (impact != null)
                 Instantiate(impact, transform.position, transform.rotation);
-            AudioManager.audioManager.PlaySFX(2);
+            AudioManager.audioManager.PlaySFX(sfxIndex);
             IceParticles();
             Destroy(this.gameObject);
         }

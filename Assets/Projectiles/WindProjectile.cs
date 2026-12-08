@@ -16,10 +16,7 @@ public class WindProjectile : BaseEnemyProjectile
 
     void Update()
     {
-        // Track how long the projectile has been alive
         timer += Time.deltaTime;
-
-        // Calculate how far along the transition we are (0.0 to 1.0)
         float t = (timer - phase1Duration) / transitionDuration;
         t = Mathf.Clamp01(t); // Keep t between 0 and 1
 

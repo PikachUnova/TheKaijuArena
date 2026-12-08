@@ -25,9 +25,11 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] protected GameObject fire;
     [SerializeField] protected ParticleSystem fireMuzzle;
     [SerializeField] protected Collider [] attackTriggers;
+    protected TrailRenderer[] meleeRenderers;
 
     protected NavMeshAgent agent;
     protected Animator animator;
+    [SerializeField] protected int sfxIndex = 3;
     
     [Header("Movement")]
     [SerializeField] protected float detectionRange = 500f;
@@ -200,8 +202,7 @@ public class EnemyAI : MonoBehaviour
 
     public void EnableAttackCollider(int move)
     {
-        AudioManager.audioManager.PlaySFX(3);
-        //Debug.Log(move-1);
+        AudioManager.audioManager.PlaySFX(sfxIndex);
         attackTriggers[move-1].GetComponent<Collider>().enabled = true;
     }
 

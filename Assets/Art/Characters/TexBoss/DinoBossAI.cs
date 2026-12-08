@@ -132,7 +132,7 @@ public class DinoBossAI : DinoAI
 
         SetMovement(0f);
         animator.Play("BreathAttack");
-        AudioManager.audioManager.PlaySFX(0);
+        AudioManager.audioManager.PlaySFX(1);
 
         yield return new WaitForSeconds(0.1f);
         if(muzzleFireBreath != null)

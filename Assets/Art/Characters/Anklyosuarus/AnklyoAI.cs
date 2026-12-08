@@ -141,7 +141,6 @@ public class AnklyoAI : EnemyAI
                 break;
             yield return null;
         }
-
         animator.Play("Attack");
         yield return new WaitForSeconds(attackDuration);
 

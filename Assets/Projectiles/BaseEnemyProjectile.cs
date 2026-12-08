@@ -7,6 +7,8 @@ public class BaseEnemyProjectile : MonoBehaviour
 
     [SerializeField] protected LayerMask layerMask;
     [SerializeField] protected GameObject impact;
+    [SerializeField] protected int sfxIndex = 2;
+
 
     // Start is called before the first frame update
     void Start()
@@ -27,14 +29,14 @@ public class BaseEnemyProjectile : MonoBehaviour
             other.GetComponent<PlayerHealth>().TakeDamage(attackPower);
             if (impact != null)
                 Instantiate(impact, transform.position, transform.rotation);
-            AudioManager.audioManager.PlaySFX(2);
+            AudioManager.audioManager.PlaySFX(sfxIndex);
             Destroy(this.gameObject);
         }
         if (other.gameObject.layer == LayerMask.NameToLayer("Grass"))
         {
             if (impact != null)
                 Instantiate(impact, transform.position, transform.rotation);
-            AudioManager.audioManager.PlaySFX(2);
+            AudioManager.audioManager.PlaySFX(sfxIndex);
             Destroy(this.gameObject);
         }
     }

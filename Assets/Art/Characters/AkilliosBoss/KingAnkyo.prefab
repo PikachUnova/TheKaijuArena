@@ -442,7 +442,7 @@ PrefabInstance:
       objectReference: {fileID: -5630300474823934144, guid: 63b53ea342d8c44a6b8d33f33eecc687, type: 3}
     - target: {fileID: 919132149155446097, guid: 48a336e77139649489f7d4366dad73a4, type: 3}
       propertyPath: m_Name
-      value: Akillios
+      value: KingAnkyo
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 48a336e77139649489f7d4366dad73a4, type: 3}
       propertyPath: m_TagString
@@ -610,6 +610,7 @@ MonoBehaviour:
   attackTriggers:
   - {fileID: 5362790118957688465}
   - {fileID: 597828645596267474}
+  sfxIndex: 11
   detectionRange: 500
   attackRange: 3
   rangedAttackRange: 0

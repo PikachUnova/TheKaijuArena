@@ -157,6 +157,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   impact: {fileID: 504090516830636801, guid: a032bb77616e94840acbc9f51d8b782c, type: 3}
+  sfxIndex: 8
   freezeTime: 3
   iceFractures: {fileID: 6359767307866494547}
 --- !u!1 &5167625551790281776

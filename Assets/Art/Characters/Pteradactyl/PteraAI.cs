@@ -25,6 +25,11 @@ public class PteraAI : EnemyAI
     {
         base.Start();
         StartCoroutine(Idle());
+        meleeRenderers = GetComponentsInChildren<TrailRenderer>(true);
+        foreach (TrailRenderer rend in meleeRenderers)
+        {
+            rend.enabled = false;
+        }
     }
 
     void Update()
@@ -78,10 +83,19 @@ public class PteraAI : EnemyAI
         yield return new WaitForSeconds(0.1f);
         agent.isStopped = true;
         yield return new WaitForSeconds(0.4f);
-        animator.SetTrigger("Attack");
-    
-        yield return new WaitForSeconds(attackDuration);
+        sfxIndex = 3;
 
+        foreach (TrailRenderer rend in meleeRenderers)
+        {
+            rend.enabled = true;
+        }
+        animator.SetTrigger("Attack");
+        yield return new WaitForSeconds(attackDuration);
+        foreach (TrailRenderer rend in meleeRenderers)
+        {
+            rend.enabled = false;
+        }
+    
         agent.isStopped = true;
         currentState = EnemyState.Chase;
         SetFlightHeight(flightHeight, 0.5f);
@@ -127,10 +141,11 @@ public class PteraAI : EnemyAI
             transform.rotation = Quaternion.LookRotation(direction);
 
         animator.Play("Dash");
+        sfxIndex = 12;
 
         yield return new WaitForSeconds(0.1f);
 
-        EnableAttackCollider(1);
+        EnableAttackCollider(2);
         float elapsedTime = 0f;
         while (elapsedTime < 1.5f)
         {
@@ -174,6 +189,7 @@ public class PteraAI : EnemyAI
         // Spawn projectile
         if (fire != null && projectileSpawnPoint != null)
         {
+            AudioManager.audioManager.PlaySFX(9);
             GameObject projectile1 = Instantiate(fire, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
             GameObject projectile2 = Instantiate(fire, projectileSpawnPoint.position, projectileSpawnPoint.rotation);
             GameObject projectile3 = Instantiate(fire, projectileSpawnPoint.position, projectileSpawnPoint.rotation);

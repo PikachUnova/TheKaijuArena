@@ -596,6 +596,7 @@ public class PlayerMovement : MonoBehaviour
                     UIHandler.handler.SetPanelActive();
                     animator.Play("BreathAttack");
                     shotMuzzle.BreathStream();
+                    AudioManager.audioManager.PlaySFX(1);
                     UIHandler.handler.UpdateSpecialPoints(-20);
                     UIHandler.handler.isUsingSpecial = true;
                     Time.timeScale = 1.0f;

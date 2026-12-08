@@ -12,8 +12,6 @@ public class DinoAI : EnemyAI
     protected float shootTimer = 0;
     protected bool tripleShot = false;
 
-    private TrailRenderer[] meleeRenderers;
-
     protected override void Start()
     {
         base.Start();
