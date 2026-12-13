@@ -1138,6 +1138,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 742862c91f74041ee86a950faa38ae60, type: 2}
   currentHealth: 0
   healthBar: {fileID: 2865034483078987576}
+  deathEffect: {fileID: 2130422472490038205, guid: 41d7709b16458420e80a2351dbc65207, type: 3}
 --- !u!54 &-5267532309775827108
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1198,6 +1199,7 @@ MonoBehaviour:
   fireMuzzle: {fileID: 8692085090048161404}
   attackTriggers:
   - {fileID: 5635357089854286851}
+  sfxIndex: 3
   detectionRange: 500
   attackRange: 2
   rangedAttackRange: 4

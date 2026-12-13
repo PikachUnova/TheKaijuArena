@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using System.Linq;
 
 public class PauseMenuScript : MonoBehaviour
 
@@ -10,6 +13,7 @@ public class PauseMenuScript : MonoBehaviour
     public UIHandler reset;
     GameObject[] pauseObjects;
 
+    private Button[] buttons;
 
     void Start()
     {
@@ -23,10 +27,18 @@ public class PauseMenuScript : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.P))
         {
+
             if (Time.timeScale == 1)
             {
                 Time.timeScale = 0;
                 ShowPaused();
+                Button firstButton = GetComponentsInChildren<Button>(true)
+                    .FirstOrDefault(button => button.gameObject.activeInHierarchy
+                                        && button.interactable);
+                if (firstButton != null)
+                {
+                    EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+                }
             }
             else if (Time.timeScale == 0)
             {

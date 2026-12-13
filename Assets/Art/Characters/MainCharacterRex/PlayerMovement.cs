@@ -65,7 +65,6 @@ public class PlayerMovement : MonoBehaviour
     private InputAction m_shootAction;
     private InputAction m_aimAction;
     private InputAction m_talkAction;
-    private InputAction m_dodgeAction;
     private InputAction m_attackAction;
     private InputAction m_specialAttackAction;
     private InputAction m_switchAction;
@@ -101,7 +100,6 @@ public class PlayerMovement : MonoBehaviour
         m_shootAction = InputSystem.actions.FindAction("Shoot");
         m_aimAction = InputSystem.actions.FindAction("Aim");
         m_talkAction = InputSystem.actions.FindAction("Talk");
-        m_dodgeAction = InputSystem.actions.FindAction("Dodge");
         m_attackAction= InputSystem.actions.FindAction("Attack");
         m_specialAttackAction = InputSystem.actions.FindAction("SpecialAttack");
         m_switchAction= InputSystem.actions.FindAction("Switch");
@@ -150,6 +148,15 @@ public class PlayerMovement : MonoBehaviour
             if (m_specialAttackAction.WasPressedThisFrame() && !UIHandler.handler.isUsingSpecial && UIHandler.handler.CheckSpecialPoints(10)) // Unleash Special Attack
             {
                 UIHandler.handler.SetPanelActive();
+            }
+            if (UIHandler.handler.IsPanelActive() && !UIHandler.handler.isUsingSpecial)
+            {
+                if (Input.GetKeyDown(KeyCode.Alpha1))
+                    UseSpecial(1);
+                else if (Input.GetKeyDown(KeyCode.Alpha2))
+                    UseSpecial(2);
+                else if (Input.GetKeyDown(KeyCode.Alpha3))
+                    UseSpecial(3);
             }
             
             Vector3 spherePosition = new Vector3(transform.position.x, transform.position.y - GroundedOffset, transform.position.z);

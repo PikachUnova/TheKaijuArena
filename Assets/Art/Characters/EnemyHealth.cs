@@ -7,6 +7,7 @@ public class EnemyHealth : MonoBehaviour
 
     private Animator animator;
     public EnemyHealthBar healthBar;
+    [SerializeField] private ParticleSystem deathEffect;
 
     private bool isInvulnerable = false;
 
@@ -41,7 +42,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (EnemySpawner.Instance != null)
             EnemySpawner.Instance.DecrementEnemy();
-        
+
         Destroy(this.gameObject, 3.0f);
     }
 
@@ -53,6 +54,14 @@ public class EnemyHealth : MonoBehaviour
     public bool CheckCurrentHealth()
     {
         return currentHealth <= 0;
+    }
+
+    private void OnDestroy()
+    {
+        if (deathEffect != null)
+        {
+            Instantiate(deathEffect, transform.position, transform.rotation);
+        }
     }
 
 }

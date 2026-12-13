@@ -53,7 +53,6 @@ public class UIHandler : MonoBehaviour
 
         specialBar.maxValue = maxSpecialPoints;
         specialBar.value = 0; // start from 0 points
-        SetPanelActive();
 
         if (UIHandler.handler != null)
         {
@@ -136,6 +135,11 @@ public class UIHandler : MonoBehaviour
             specialAttacksPanel.SetActive(false);
             Time.timeScale = 1.0f;
         }
+    }
+
+    public bool IsPanelActive()
+    {
+        return specialAttacksPanel.activeSelf;
     }
 
     public void FadeIn()

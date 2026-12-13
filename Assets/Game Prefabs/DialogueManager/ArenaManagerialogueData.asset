@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3053ca41ed9784da0bb9ee29e2a95f75, type: 3}
+  m_Name: ArenaManagerialogueData
+  m_EditorClassIdentifier: 
+  characterName: Arena Manager
+  dialogueLines:
+  - dialogueText: Hey, Rex! The arena is ready.
+    choices: []
+    endDialogue: 0
+  - dialogueText: Want to take on today's challenge?
+    choices:
+    - choiceText: Yes
+      nextLineIndex: 2
+    - choiceText: Not Yet
+      nextLineIndex: 3
+    endDialogue: 0
+  - dialogueText: Good luck!
+    choices: []
+    endDialogue: 1
+  - dialogueText: Come back at anytime.
+    choices: []
+    endDialogue: 0

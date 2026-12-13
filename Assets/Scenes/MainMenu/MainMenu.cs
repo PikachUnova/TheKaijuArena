@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class MainMenu : MonoBehaviour
 {
@@ -9,6 +12,8 @@ public class MainMenu : MonoBehaviour
     public AudioClip menuSoundtrack;
 
     public GameObject loadGameButton;
+
+    private Button[] buttons;
 
     void Start()
     {
@@ -20,6 +25,13 @@ public class MainMenu : MonoBehaviour
             loadGameButton.SetActive(true);
         else
             loadGameButton.SetActive(false);
+
+        UpdateSelectedButton();
+        
+    }
+
+    public void LoadGameOption()
+    {
         
     }
 
@@ -45,6 +57,19 @@ public class MainMenu : MonoBehaviour
             SaveManager.Instance.saveData.ResetSaveData();
         }
         StartCoroutine(DelayPlay(3f, "Rex'sHouse"));
+    }
+
+
+    public void UpdateSelectedButton()
+    {
+        Button firstButton = GetComponentsInChildren<Button>(true)
+            .FirstOrDefault(button => button.gameObject.activeInHierarchy
+                                  && button.interactable);
+
+        if (firstButton != null)
+        {
+            EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
+        }
     }
 
     public void ExitGame()

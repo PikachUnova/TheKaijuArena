@@ -11,7 +11,7 @@ public class SceneLoader : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {   
         
-        if (other.gameObject.CompareTag("Player") && tutorialManager != null && !tutorialManager.IsTutorialActive())
+        if (other.gameObject.CompareTag("Player") && tutorialManager == null)
         {
             SceneManager.LoadScene("MonsterPlaza");
         }

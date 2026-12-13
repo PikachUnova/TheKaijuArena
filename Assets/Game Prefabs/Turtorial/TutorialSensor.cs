@@ -25,7 +25,7 @@ public class TutorialSensor : MonoBehaviour
         {
             tutorialManager.RegisterAction(TutorialManager.TutorialAction.CameraMovement);
         }
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (Input.GetKeyDown(KeyCode.LeftShift) && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D)))
         {
             tutorialManager.RegisterAction(TutorialManager.TutorialAction.Run);
         }
@@ -41,6 +41,11 @@ public class TutorialSensor : MonoBehaviour
         {
             tutorialManager.RegisterAction(TutorialManager.TutorialAction.Aim);
         }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.SpecialAbility);
+        }
+        
 
 
 

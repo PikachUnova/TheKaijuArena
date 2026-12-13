@@ -12,7 +12,8 @@ public class TutorialManager : MonoBehaviour
         Run,
         Jump,
         Shoot,
-        Aim
+        Aim,
+        SpecialAbility
     }
 
     [Header("Tutorial UI")]
@@ -20,6 +21,8 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] private TMP_Text tutorialTitle;
     [SerializeField] private TMP_Text tutorialInstruction;
     [SerializeField] private TMP_Text tutorialProgress;
+    [SerializeField] private GameObject trainer;
+    [SerializeField] private GameObject particleEffect;
 
     private TutorialAction[] tutorialSteps =
     {
@@ -28,7 +31,9 @@ public class TutorialManager : MonoBehaviour
         TutorialAction.Run,
         TutorialAction.Jump,
         TutorialAction.Shoot,
-        TutorialAction.Aim
+        TutorialAction.Aim,
+        TutorialAction.SpecialAbility
+
     };
     private int currentStep = 0;
     private bool tutorialStarted = false;
@@ -46,6 +51,11 @@ public class TutorialManager : MonoBehaviour
         currentStep = 0;
 
         tutorialPanel.SetActive(true);
+        trainer.SetActive(true);
+        if (particleEffect != null)
+        {
+            Instantiate(particleEffect, trainer.transform.position, Quaternion.identity);
+        }
         ShowCurrentStep();
     }
 
@@ -111,6 +121,11 @@ public class TutorialManager : MonoBehaviour
                 tutorialInstruction.text =
                     "Press RIGHT MOUSE BUTTON to aim.";
                 break;
+            case TutorialAction.SpecialAbility:
+                tutorialTitle.text = "Special Ability";
+                tutorialInstruction.text =
+                    "Press Q to use Rex's special ability.";
+                break;
         }
 
         tutorialProgress.text =
@@ -133,12 +148,28 @@ public class TutorialManager : MonoBehaviour
 
     private void CompleteTutorial()
     {
-        tutorialStarted = false;
-        tutorialPanel.SetActive(false);
         Debug.Log("Tutorial Completed!");
+        Destroy(gameObject, 5f); // Destroy the tutorial manager after completion
     }
     internal bool IsTutorialActive()
     {
         return tutorialStarted;
+    }
+
+    private void OnDestroy()
+    {
+        tutorialStarted = false;
+        if (tutorialPanel != null)
+        {
+            Destroy(tutorialPanel);
+        }
+        if (trainer != null)
+        {
+            Destroy(trainer);
+        }
+        if (tutorialStarted)
+        {
+            Instantiate(particleEffect, trainer.transform.position, Quaternion.identity);
+        }
     }
 }

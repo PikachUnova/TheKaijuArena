@@ -1120,6 +1120,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: b1cb6902ada284363b52d0001658f6fc, type: 2}
   currentHealth: 0
   healthBar: {fileID: 6612401438788659645}
+  deathEffect: {fileID: 2130422472490038205, guid: 41d7709b16458420e80a2351dbc65207, type: 3}
 --- !u!114 &6548875478278853016
 MonoBehaviour:
   m_ObjectHideFlags: 0
