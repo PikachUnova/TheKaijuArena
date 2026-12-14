@@ -1,11 +1,8 @@
 using UnityEngine;
 using System.Collections;
-using DialogueEditor;
 
 public class BossDialogue : MonoBehaviour
 {
-    public NPCConversation conversationIntro;
-    public NPCConversation conversationDefeat;
 
     private bool hasTriggeredDefeat = false;
 
@@ -27,14 +24,14 @@ public class BossDialogue : MonoBehaviour
 
     public void StartCoversationIntro()
     {
-        ConversationManager.Instance.StartConversation(conversationIntro);
+        //ConversationManager.Instance.StartConversation(conversationIntro);
         if (AudioManager.audioManager != null)
             AudioManager.audioManager.PlayTrack(3);
         StartCoroutine(EndCoversationTime(4f));
     }
     public void StartCoversationDefeat()
     {
-        ConversationManager.Instance.StartConversation(conversationDefeat);
+        //ConversationManager.Instance.StartConversation(conversationDefeat);
         if (AudioManager.audioManager != null)
             AudioManager.audioManager.StopMusic();
         StartCoroutine(EndCoversationTime(2f));
@@ -43,7 +40,7 @@ public class BossDialogue : MonoBehaviour
     private IEnumerator EndCoversationTime(float time)
     {
         yield return new WaitForSeconds(time);
-        ConversationManager.Instance.EndConversation();
+        //ConversationManager.Instance.EndConversation();
     }
 
 

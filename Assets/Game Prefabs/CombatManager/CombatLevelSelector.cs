@@ -30,6 +30,11 @@ public class CombatLevelSelector : MonoBehaviour
             buttons[i].interactable = false;
     }
 
+    public bool IsActive()
+    {
+        return this.gameObject.activeSelf;
+    }
+
     public void SelectLevel(CombatLevelData data)
     {
         StartCoroutine(StartLevel(data));
@@ -37,14 +42,12 @@ public class CombatLevelSelector : MonoBehaviour
 
     private IEnumerator StartLevel(CombatLevelData data)
     {
-        GameObject npc = GameObject.FindWithTag("NPC");
-        npc.GetComponent<NPCInteractable>().StartConversationPrepareBattle(true);
-        yield return new WaitForSeconds(2f);
-        npc.GetComponent<NPCInteractable>().StartConversationPrepareBattle(false);
 
+        yield return new WaitForSeconds(1f);
         CombatManager.combatManager.SetCombatLevel(data);
         CombatManager.combatManager.StartCombat();
         this.gameObject.SetActive(false);
+
     }
 
     public void UnlockLevel()

@@ -1,19 +1,18 @@
 using UnityEngine;
 using System.Collections;
-using DialogueEditor;
+using System.Data.Common;
 
 public class NPCInteractable : MonoBehaviour
 {
     private GameObject player;
 
-    public NPCConversation conversation;
-    public NPCConversation conversationStartBattle;
-    public NPCConversation conversationWin;
-    public NPCConversation conversationLoss;
-
     private bool isTalking = false;
     [SerializeField] private float turnSpeed = 180f; // degrees per second
     [SerializeField] private float facingThreshold = 90f; // degrees
+
+    [SerializeField] private DialogueData dialoguePreBattle;
+    [SerializeField] private DialogueData dialogueWin;
+    [SerializeField] private DialogueData dialogueLoss;
 
     void Start()
     {
@@ -26,9 +25,19 @@ public class NPCInteractable : MonoBehaviour
             player.GetComponent<PlayerMovement>().SetLocomotive(0f);
     }
 
+    public IEnumerator FinishTalking()
+    {
+        yield return new WaitForSeconds(1f);
+        if (!CombatLevelSelector.levelSelector.IsActive())
+        {
+            isTalking = false;
+            player.GetComponent<PlayerMovement>().enabled = true;
+        }
+    }
+
     public void Speak()
     {
-        if (isTalking || ConversationManager.Instance.IsConversationActive)
+        if (isTalking)
             return;
         isTalking = true;
         player.GetComponent<PlayerMovement>().enabled = false;
@@ -42,7 +51,7 @@ public class NPCInteractable : MonoBehaviour
             LookAtPlayer();
             yield return null;
         }
-        ConversationManager.Instance.StartConversation(conversation);
+        DialogueManager.dialogueManager.StartDialogue(dialoguePreBattle);
     }
 
     bool IsFacingPlayer()
@@ -69,43 +78,16 @@ public class NPCInteractable : MonoBehaviour
 
     public void StartConversationWin()
     {
-        ConversationManager.Instance.StartConversation(conversationWin);
+        DialogueManager.dialogueManager.StartDialogue(dialogueWin);
         isTalking = true;
         player.GetComponent<PlayerMovement>().enabled = false;
     }
     public void StartConversationLoss()
     {
-        ConversationManager.Instance.StartConversation(conversationLoss);
+        DialogueManager.dialogueManager.StartDialogue(dialogueLoss);
         isTalking = true;
         player.GetComponent<PlayerMovement>().enabled = false;
     }
 
-    public void StartConversationPrepareBattle(bool b)
-    {
-        if (b)
-        {
-            ConversationManager.Instance.StartConversation(conversationStartBattle);
-            isTalking = true;
-            player.GetComponent<PlayerMovement>().enabled = false;
-        }
-        else
-            ConversationManager.Instance.EndConversation();
-    }
-
-    private void OnEnable()
-    {
-        ConversationManager.OnConversationEnded += MyEndEventMethod;
-    }
-
-    private void OnDisable()
-    {
-        ConversationManager.OnConversationEnded -= MyEndEventMethod;
-    }
-
-    private void MyEndEventMethod()
-    {
-        isTalking = false;
-        player.GetComponent<PlayerMovement>().enabled = true;
-    }
 
 }

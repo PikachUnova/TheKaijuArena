@@ -52,7 +52,7 @@ public class DinoAI : EnemyAI
                 
                     MeleeAttack();
                 
-                else if (distance >= rangedAttackRange && distance <= detectionRange && shootCooldown <= shootTimer)
+                else if (distance >= rangedAttackRange && shootCooldown <= shootTimer)
                 
                     RangedAttack();
                 

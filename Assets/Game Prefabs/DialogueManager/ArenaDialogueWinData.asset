@@ -10,23 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3053ca41ed9784da0bb9ee29e2a95f75, type: 3}
-  m_Name: ArenaManagerialogueData
+  m_Name: ArenaDialogueWinData
   m_EditorClassIdentifier: 
   characterName: Arena Manager
   dialogueLines:
-  - dialogueText: Hey, Rex! The arena is ready.
+  - dialogueText: Nice work! You cleared the combat challenge.
     choices: []
     endDialogue: 0
-  - dialogueText: Want to take on today's challenge?
-    choices:
-    - choiceText: Yes
-      nextLineIndex: 2
-    - choiceText: Not Yet
-      nextLineIndex: 3
-    endDialogue: 0
-  - dialogueText: Good luck!
-    choices: []
-    endDialogue: 1
-  - dialogueText: Come back at anytime.
+  - dialogueText: The next round will be available.
     choices: []
     endDialogue: 0

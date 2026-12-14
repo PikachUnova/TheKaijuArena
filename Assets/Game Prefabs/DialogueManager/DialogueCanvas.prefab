@@ -258,6 +258,8 @@ MonoBehaviour:
   currentDialogue: {fileID: 11400000, guid: 88adee802d7f04917bd78bcd749a2a78, type: 2}
   choicesContainer: {fileID: 3212160202942732081}
   choiceButtonPrefab: {fileID: 5820643493181170872, guid: f58ba1f101f9e4456be76596d75b3372, type: 3}
+  choiceEvents: {fileID: 0}
+  typingSpeed: 0.035
 --- !u!1 &6201841461567306298
 GameObject:
   m_ObjectHideFlags: 0
@@ -543,7 +545,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 0
+  m_Spacing: 100
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0

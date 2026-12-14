@@ -4,6 +4,7 @@ using UnityEngine;
 [System.Serializable]
 public class DialogueLine
 {
+    public string lineID;
     public string dialogueText;
     public DialogueChoice[] choices;
     public bool endDialogue;

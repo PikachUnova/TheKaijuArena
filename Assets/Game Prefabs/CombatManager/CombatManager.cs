@@ -1,7 +1,6 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
-using DialogueEditor;
 using TMPro;
 
 public class CombatManager : MonoBehaviour

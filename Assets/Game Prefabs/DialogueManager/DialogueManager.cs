@@ -7,6 +7,8 @@ using System.Linq;
 
 public class DialogueManager : MonoBehaviour
 {
+    public static DialogueManager dialogueManager;
+
     [Header("Dialogue UI")]
     [SerializeField] private GameObject dialoguePanel;
     [SerializeField] private TMP_Text nameText;
@@ -18,20 +20,39 @@ public class DialogueManager : MonoBehaviour
     [Header("Choice UI")]
     [SerializeField] private Transform choicesContainer;
     [SerializeField] private Button choiceButtonPrefab;
+    [SerializeField] private DialogueChoiceEvents choiceEvents;
+
+    [Header("Typewriter Settings")]
+    [SerializeField] private float typingSpeed = 0.035f;
+
+    private Coroutine typingCoroutine;
+    private string currentLineText;
+    private bool isTyping;
 
     private bool isLastLine;
 
     private void Awake()
     {
+        if (DialogueManager.dialogueManager != null)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        dialogueManager = this;
         dialoguePanel.SetActive(false);
-        StartDialogue(currentDialogue);
     }
 
-    private void Update()
+    public void Update()
     {
         if (Input.GetKeyDown(KeyCode.E))
         {
-            if (choicesContainer.childCount == 0)
+            if (isTyping)
+            {
+                FinishTyping();
+                return;
+            }
+
+            if (choicesContainer.childCount <= 0)
             {
                 if (isLastLine)
                 {
@@ -43,8 +64,17 @@ public class DialogueManager : MonoBehaviour
                 }
             }
         }
-        if (Input.GetKeyDown(KeyCode.G))
-            StartDialogue(currentDialogue);
+
+        if (!isLastLine)
+            SelectFirstButton();
+    }
+
+    public void ReplaceDialogue(DialogueData newDialogue)
+    {
+        currentDialogue = null;
+        currentDialogue = newDialogue;
+        currentLineIndex = 0;
+        isLastLine = false;
     }
 
     public void StartDialogue(DialogueData dialogue)
@@ -58,6 +88,8 @@ public class DialogueManager : MonoBehaviour
         }
 
         currentDialogue = dialogue;
+        isTyping = false;
+        isLastLine = false;
         currentLineIndex = 0;
 
         dialoguePanel.SetActive(true);
@@ -78,21 +110,58 @@ public class DialogueManager : MonoBehaviour
             return;
         }
 
-        DialogueLine line =
-            currentDialogue.dialogueLines[currentLineIndex];
+        DialogueLine line = currentDialogue.dialogueLines[currentLineIndex];
 
-        dialogueText.text = line.dialogueText;
-
+        currentLineText = line.dialogueText;
         currentLineIndex++;
+        dialogueText.text = "";
+        
+        typingCoroutine = StartCoroutine(TypeText(currentLineText));
 
         DisplayChoices(line.choices);
+        choiceEvents.InvokeChoice(line.lineID);
 
         // End after displaying this line if requested
         if (line.endDialogue)
         {
-            // We'll wait for the player to press E
             isLastLine = true;
         }
+        
+    }
+
+    private System.Collections.IEnumerator TypeText(string text)
+    {
+        isTyping = true;
+
+        dialogueText.text = "";
+
+        foreach (char letter in text)
+        {
+            dialogueText.text += letter;
+
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+        isTyping = false;
+        typingCoroutine = null;
+
+        // Show choices after typing finishes
+        DialogueLine previousLine =
+            currentDialogue.dialogueLines[currentLineIndex - 1];
+
+        DisplayChoices(previousLine.choices);
+    }
+
+    private void FinishTyping()
+    {
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
+
+        dialogueText.text = currentLineText;
+        isTyping = false;
     }
 
 
@@ -102,9 +171,15 @@ public class DialogueManager : MonoBehaviour
         currentDialogue = null;
         currentLineIndex = 0;
         isLastLine = false;
+
+        GameObject npc = GameObject.FindWithTag("NPC");
+        StartCoroutine(npc.GetComponent<NPCInteractable>().FinishTalking());
     }
 
-
+    public bool IsPanelActive()
+    {
+        return dialoguePanel.activeSelf;
+    }
     
     private void DisplayChoices(DialogueChoice[] choices)
     {
@@ -123,8 +198,7 @@ public class DialogueManager : MonoBehaviour
                 choicesContainer
             );
 
-            TMP_Text buttonText =
-                button.GetComponentInChildren<TMP_Text>();
+            TMP_Text buttonText = button.GetComponentInChildren<TMP_Text>();
 
             buttonText.text = choice.choiceText;
 
@@ -134,7 +208,6 @@ public class DialogueManager : MonoBehaviour
                 DisplayNextLine();
             });
         }
-        SelectFirstButton();
     }
 
     public void SelectFirstButton()
