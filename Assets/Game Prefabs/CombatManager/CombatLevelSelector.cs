@@ -13,6 +13,8 @@ public class CombatLevelSelector : MonoBehaviour
 
     public Button[] buttons;
 
+    [SerializeField] private DialogueData dialogueGoodLuck;
+
 
     void Start()
     {
@@ -42,7 +44,9 @@ public class CombatLevelSelector : MonoBehaviour
 
     private IEnumerator StartLevel(CombatLevelData data)
     {
-
+        DialogueManager.dialogueManager.StartDialogue(dialogueGoodLuck);
+        yield return new WaitForSeconds(2f);
+        DialogueManager.dialogueManager.EndDialogue();
         yield return new WaitForSeconds(1f);
         CombatManager.combatManager.SetCombatLevel(data);
         CombatManager.combatManager.StartCombat();

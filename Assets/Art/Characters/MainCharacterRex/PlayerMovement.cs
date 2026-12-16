@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
 using System.Linq;
+using NUnit.Framework;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class PlayerMovement : MonoBehaviour
     private bool isRunning = false;
     private Vector3 moveDirection;
     private Vector3 velocity;
+    private bool canMove = true;
 
     [Header("Ground Test")]    
     [SerializeField] private float groundCheckRadius = 0.3f;
@@ -91,8 +93,6 @@ public class PlayerMovement : MonoBehaviour
 
         animator = GetComponent<Animator>();
         animator.SetFloat("MovementSpeed", 0f);
-
-
         originalFreeLookTarget = freeLookCamera.LookAt;
         
         m_jumpAction = InputSystem.actions.FindAction("Jump");
@@ -134,7 +134,7 @@ public class PlayerMovement : MonoBehaviour
 
     void Update() // Update is called once per frame
     {
-        if (!this.gameObject.GetComponent<PlayerHealth>().isDefeated)
+        if (!this.gameObject.GetComponent<PlayerHealth>().isDefeated && canMove)
         {
             if (m_shootAction.WasPressedThisFrame() && shotMuzzle.CheckEnergyPoints()) // Shoot Fireball
                 animator.Play("Shoot");
@@ -169,8 +169,6 @@ public class PlayerMovement : MonoBehaviour
                 else
                     LockOnTarget();
             }
-
-            AnimatePlayerMotion();
             if (!isLockedOn)
             {
                 Move();
@@ -191,12 +189,10 @@ public class PlayerMovement : MonoBehaviour
                 else
                     Jump();
             }
-            
         }
         
         Fall(); 
         Land();
-
         if (isGrounded) // Speed does not change when midair
         {
             if (isRunning) // Adjust speed when walking or running
@@ -205,6 +201,7 @@ public class PlayerMovement : MonoBehaviour
                 moveSpeed = walkSpeed;
         }
         OnSlopeSliding(); // Interact or Slide on steep surfaces
+        AnimatePlayerMotion();
     }
 
     private void Move() // Move the player by changing position and/or angle
@@ -264,6 +261,7 @@ public class PlayerMovement : MonoBehaviour
         else
             isRunning = false;
     }
+
     void Jump()
     {
         if (isGrounded)
@@ -531,6 +529,11 @@ public class PlayerMovement : MonoBehaviour
         return isGrounded;
     }
 
+    public void EnableMovement(bool set)
+    {
+        canMove = set;
+    }
+
     private void ShootEvent()
     {
         shotMuzzle.Shoot();
@@ -543,7 +546,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("NPC") && m_talkAction.IsPressed())
+        if (other.CompareTag("NPC") && m_talkAction.IsPressed() && isGrounded)
         {
             other.GetComponent<NPCInteractable>().Speak();
         }
@@ -646,7 +649,7 @@ public class PlayerMovement : MonoBehaviour
             renderer.material = frozenMaterial;
         }
         
-        this.enabled = false;
+        canMove = false;
         animator.enabled = false;
         isFrozen = true;
         StopAllCoroutines();
@@ -663,7 +666,7 @@ public class PlayerMovement : MonoBehaviour
     public void Unfreeze()
     {
         isFrozen = false;
-        this.enabled = true;
+        canMove = true;
         AudioManager.audioManager.PlaySFX(7);
         int i = 0;
         foreach (Renderer rend in filteredRenderers)

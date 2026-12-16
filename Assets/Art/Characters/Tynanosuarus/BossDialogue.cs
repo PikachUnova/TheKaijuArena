@@ -5,10 +5,12 @@ public class BossDialogue : MonoBehaviour
 {
 
     private bool hasTriggeredDefeat = false;
+    [SerializeField] private DialogueData dialogueIntro;
+    [SerializeField] private DialogueData dialogueDefeat;
 
     void Start()
     {
-        StartCoversationIntro();
+        StartBossIntro();
     }
 
     void Update()
@@ -17,21 +19,21 @@ public class BossDialogue : MonoBehaviour
 
         if (this.GetComponent<EnemyHealth>() != null && this.GetComponent<EnemyHealth>().currentHealth <= 0)
         {
-            StartCoversationDefeat();
+            StartBossDefeat();
             hasTriggeredDefeat = true;
         }
     }
 
-    public void StartCoversationIntro()
+    public void StartBossIntro()
     {
-        //ConversationManager.Instance.StartConversation(conversationIntro);
+        DialogueManager.dialogueManager.StartDialogue(dialogueIntro);
         if (AudioManager.audioManager != null)
             AudioManager.audioManager.PlayTrack(3);
         StartCoroutine(EndCoversationTime(4f));
     }
-    public void StartCoversationDefeat()
+    public void StartBossDefeat()
     {
-        //ConversationManager.Instance.StartConversation(conversationDefeat);
+        DialogueManager.dialogueManager.StartDialogue(dialogueDefeat);
         if (AudioManager.audioManager != null)
             AudioManager.audioManager.StopMusic();
         StartCoroutine(EndCoversationTime(2f));
@@ -40,7 +42,7 @@ public class BossDialogue : MonoBehaviour
     private IEnumerator EndCoversationTime(float time)
     {
         yield return new WaitForSeconds(time);
-        //ConversationManager.Instance.EndConversation();
+        DialogueManager.dialogueManager.EndDialogue();
     }
 
 

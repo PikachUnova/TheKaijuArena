@@ -31,7 +31,7 @@ public class NPCInteractable : MonoBehaviour
         if (!CombatLevelSelector.levelSelector.IsActive())
         {
             isTalking = false;
-            player.GetComponent<PlayerMovement>().enabled = true;
+            player.GetComponent<PlayerMovement>().EnableMovement(true);
         }
     }
 
@@ -40,7 +40,7 @@ public class NPCInteractable : MonoBehaviour
         if (isTalking)
             return;
         isTalking = true;
-        player.GetComponent<PlayerMovement>().enabled = false;
+        player.GetComponent<PlayerMovement>().EnableMovement(false);
         StartCoroutine(Turn());
     }
 
@@ -80,13 +80,13 @@ public class NPCInteractable : MonoBehaviour
     {
         DialogueManager.dialogueManager.StartDialogue(dialogueWin);
         isTalking = true;
-        player.GetComponent<PlayerMovement>().enabled = false;
+        player.GetComponent<PlayerMovement>().EnableMovement(false);
     }
     public void StartConversationLoss()
     {
         DialogueManager.dialogueManager.StartDialogue(dialogueLoss);
         isTalking = true;
-        player.GetComponent<PlayerMovement>().enabled = false;
+        player.GetComponent<PlayerMovement>().EnableMovement(false);
     }
 
 

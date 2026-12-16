@@ -56,12 +56,4 @@ public class EnemyHealth : MonoBehaviour
         return currentHealth <= 0;
     }
 
-    private void OnDestroy()
-    {
-        if (deathEffect != null)
-        {
-            Instantiate(deathEffect, transform.position, transform.rotation);
-        }
-    }
-
 }

@@ -1,10 +1,13 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 using TMPro;
+using UnityEngine.UIElements;
 
 public class TutorialManager : MonoBehaviour
 {
+    private GameObject player;
     public enum TutorialAction
     {
         Movement,
@@ -38,48 +41,56 @@ public class TutorialManager : MonoBehaviour
     private int currentStep = 0;
     private bool tutorialStarted = false;
 
+    [SerializeField] private DialogueData dialogueTraining;
+    [SerializeField] private DialogueData finishTraining;
+
     private void Start()
     {
         tutorialPanel.SetActive(false);
+         player = GameObject.FindGameObjectWithTag("Player");
     }
 
     public void StartTutorial()
     {
-        if (tutorialStarted) return;
+        if (tutorialStarted || !player.GetComponent<PlayerMovement>().IsGrounded()) return;
 
         tutorialStarted = true;
         currentStep = 0;
 
-        tutorialPanel.SetActive(true);
         trainer.SetActive(true);
         if (particleEffect != null)
-        {
             Instantiate(particleEffect, trainer.transform.position, Quaternion.identity);
-        }
+
+        DialogueManager.dialogueManager.StartDialogue(dialogueTraining);
+        this.GetComponent<TutorialSensor>().enabled = false;
+        player.GetComponent<PlayerMovement>().EnableMovement(false);
+    }
+
+    public void RevealInstructions()
+    {
+        this.GetComponent<TutorialSensor>().enabled = true;
+        tutorialPanel.SetActive(true);
+        player.GetComponent<PlayerMovement>().EnableMovement(true);
         ShowCurrentStep();
     }
 
     public void RegisterAction(TutorialAction action)
     {
         if (!tutorialStarted) return;
-
         if (currentStep >= tutorialSteps.Length) return;
 
         // Only accept the action required by the current step.
         if (action != tutorialSteps[currentStep]) return;
-
         Debug.Log("Tutorial action completed: " + action);
-
         currentStep++;
 
         if (currentStep >= tutorialSteps.Length)
         {
-            CompleteTutorial();
+            DialogueManager.dialogueManager.StartDialogue(finishTraining);
+            player.GetComponent<PlayerMovement>().EnableMovement(false);
         }
         else
-        {
             ShowCurrentStep();
-        }
     }
 
     private void ShowCurrentStep()
@@ -124,7 +135,7 @@ public class TutorialManager : MonoBehaviour
             case TutorialAction.SpecialAbility:
                 tutorialTitle.text = "Special Ability";
                 tutorialInstruction.text =
-                    "Press Q to use Rex's special ability.";
+                    "Press Q to unleash a powerful attack. The Yellow Bar on the bottom right shows how much sp does Rex have to use a special ability.";
                 break;
         }
 
@@ -136,40 +147,27 @@ public class TutorialManager : MonoBehaviour
     public void NextStep()
     {
         currentStep++;
-
         if (currentStep >= tutorialSteps.Length)
-        {
-            CompleteTutorial();
+        { // Complete Tutorial
+            DialogueManager.dialogueManager.StartDialogue(finishTraining);
+            player.GetComponent<PlayerMovement>().EnableMovement(false);
             return;
         }
-
         ShowCurrentStep();
     }
 
-    private void CompleteTutorial()
-    {
-        Debug.Log("Tutorial Completed!");
-        Destroy(gameObject, 5f); // Destroy the tutorial manager after completion
-    }
-    internal bool IsTutorialActive()
-    {
-        return tutorialStarted;
-    }
-
-    private void OnDestroy()
+    public void CompleteTutorial()
     {
         tutorialStarted = false;
         if (tutorialPanel != null)
-        {
             Destroy(tutorialPanel);
-        }
+        
         if (trainer != null)
-        {
             Destroy(trainer);
-        }
-        if (tutorialStarted)
-        {
+        
+        if (particleEffect!= null)
             Instantiate(particleEffect, trainer.transform.position, Quaternion.identity);
-        }
+        AudioManager.audioManager.PlaySFX(14);
+        Destroy(gameObject);
     }
 }

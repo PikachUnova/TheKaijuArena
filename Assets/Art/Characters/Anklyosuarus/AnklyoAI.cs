@@ -92,10 +92,11 @@ public class AnklyoAI : EnemyAI
             health.SetInvulnerable(true);
 
         animator.Play("Roll");
+        sfxIndex = 13;
         EnableAttackCollider(2);
 
         yield return new WaitForSeconds(1f);
-
+        AudioManager.audioManager.PlaySFX(sfxIndex);
         float elapsedTime = 0f;
         while (elapsedTime < rollDuration)
         {
@@ -103,7 +104,7 @@ public class AnklyoAI : EnemyAI
             elapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        AudioManager.audioManager.PlaySFX(sfxIndex);
         animator.SetTrigger("Cancel");
         DisableAttackCollider(2);
 
@@ -141,6 +142,7 @@ public class AnklyoAI : EnemyAI
                 break;
             yield return null;
         }
+        sfxIndex = 11;
         animator.Play("Attack");
         yield return new WaitForSeconds(attackDuration);
 

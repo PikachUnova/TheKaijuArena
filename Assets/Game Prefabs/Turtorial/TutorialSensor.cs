@@ -6,6 +6,8 @@ public class TutorialSensor : MonoBehaviour
     [SerializeField] private TutorialManager tutorialManager;
     private InputAction m_talkAction;
 
+    private bool specialUsed = false;
+
     void Start()
     {
         m_talkAction = InputSystem.actions.FindAction("Talk");
@@ -13,7 +15,8 @@ public class TutorialSensor : MonoBehaviour
 
     void Update()
     {
-        if(m_talkAction.WasPressedThisFrame())
+        //if(m_talkAction.WasPressedThisFrame())
+        if(Input.GetKeyDown(KeyCode.O))
             tutorialManager.NextStep();
 
         // Check for player actions and notify the tutorial manager
@@ -25,7 +28,7 @@ public class TutorialSensor : MonoBehaviour
         {
             tutorialManager.RegisterAction(TutorialManager.TutorialAction.CameraMovement);
         }
-        if (Input.GetKeyDown(KeyCode.LeftShift) && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.D)))
+        if (Input.GetKeyDown(KeyCode.LeftShift) && (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D)))
         {
             tutorialManager.RegisterAction(TutorialManager.TutorialAction.Run);
         }
@@ -43,10 +46,12 @@ public class TutorialSensor : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            tutorialManager.RegisterAction(TutorialManager.TutorialAction.SpecialAbility);
+            specialUsed = true;
         }
-        
 
+        if ((Input.GetKeyDown(KeyCode.Alpha0) || Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Alpha2)) && specialUsed)
+            tutorialManager.RegisterAction(TutorialManager.TutorialAction.SpecialAbility);
+        
 
 
     }

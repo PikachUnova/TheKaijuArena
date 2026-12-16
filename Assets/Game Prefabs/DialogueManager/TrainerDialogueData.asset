@@ -14,22 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Tex
   dialogueLines:
-  - dialogueText: Hello my brother, I want to tell you about fighting in the arena.
+  - lineID: 
+    dialogueText: Hello my brother, I want to tell you about fighting in the arena.
     choices: []
     endDialogue: 0
-  - dialogueText: Do you need some training?
+  - lineID: 
+    dialogueText: Do you need some training?
     choices:
     - choiceText: Yes
       nextLineIndex: 2
     - choiceText: No
-      nextLineIndex: 4
+      nextLineIndex: 3
     endDialogue: 0
-  - dialogueText: Let's get started!
-    choices: []
-    endDialogue: 0
-  - dialogueText: Good Job
+  - lineID: reveal
+    dialogueText: Let's get started!
     choices: []
     endDialogue: 1
-  - dialogueText: It seems like you are ready... good luck!
+  - lineID: start
+    dialogueText: It seems like you are ready... good luck!
     choices: []
     endDialogue: 0

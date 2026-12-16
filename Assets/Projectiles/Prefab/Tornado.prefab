@@ -4866,7 +4866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 16
-  attackPower: 4
+  attackPower: 3
   layerMask:
     serializedVersion: 2
     m_Bits: 0

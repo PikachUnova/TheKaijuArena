@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stats: {fileID: 11400000, guid: 742862c91f74041ee86a950faa38ae60, type: 2}
-  knockbackForce: 20
+  knockbackForce: 2
 --- !u!1 &7122447400196568714
 GameObject:
   m_ObjectHideFlags: 0
@@ -1003,7 +1003,8 @@ MonoBehaviour:
   shootCooldown: 2
   aimDuration: 0.5
   minNumberOfShots: 1
-  maxNumberOfShots: 2
+  maxNumberOfShots: 1
+  shootingSfxIndex: 6
 --- !u!54 &5814928693669328009
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -415,7 +415,7 @@ MonoBehaviour:
   frozenMaterial: {fileID: 2100000, guid: 5d90c5e6d79924629ad2b4507de2160a, type: 2}
   rollRange: 20
   rollSpeed: 20
-  rollDuration: 2
+  rollDuration: 1.4
   rollCooldown: 5
   tailRenderer: {fileID: 6502681109687451642}
 --- !u!54 &8767269867236197033

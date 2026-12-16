@@ -8,6 +8,7 @@ public class EnemySpawner : MonoBehaviour
     public static EnemySpawner Instance { get; private set; }
     [SerializeField] private Transform[] spawnPoints;
     public int enemiesLeft;
+    [SerializeField] private ParticleSystem poofEffect;
 
     private void Start()
     {
@@ -22,6 +23,12 @@ public class EnemySpawner : MonoBehaviour
             Transform spawnPoint = spawnPoints[i % spawnPoints.Length];
             Instantiate(enemyPrefabs[i%enemyPrefabs.Length], spawnPoint.position, spawnPoint.rotation);
             enemiesLeft++;
+
+            if (poofEffect != null)
+            {
+                AudioManager.audioManager.PlaySFX(14);
+                Instantiate(poofEffect, spawnPoint.position, spawnPoint.rotation);
+            }
         }
     }
 

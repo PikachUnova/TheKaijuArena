@@ -4912,7 +4912,7 @@ GameObject:
   - component: {fileID: 2130422472490038205}
   - component: {fileID: 167329955105953596}
   m_Layer: 0
-  m_Name: DefeatPoof
+  m_Name: PoofEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

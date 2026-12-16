@@ -152,7 +152,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -165,15 +165,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -300,7 +291,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -313,15 +304,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -448,7 +430,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -461,15 +443,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -799,6 +772,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c1a8cbbe1d66448f93ec53d1e0c0ef0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 248178157334887741}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c1a8cbbe1d66448f93ec53d1e0c0ef0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5935326091081084522}
   m_SourcePrefab: {fileID: 100100000, guid: 6c1a8cbbe1d66448f93ec53d1e0c0ef0, type: 3}
 --- !u!1 &1414428762019561109 stripped
 GameObject:
@@ -951,6 +927,20 @@ MonoBehaviour:
   minNumberOfShots: 1
   maxNumberOfShots: 3
   muzzleFireBreath: {fileID: 6874864695513614311}
+--- !u!114 &5935326091081084522
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1414428762019561109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd370b8e336474adf98576ab924b86db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dialogueIntro: {fileID: 11400000, guid: 804e8c6789b1448b0a2e268030396100, type: 2}
+  dialogueDefeat: {fileID: 11400000, guid: bff3b2b9281584f219d887176759afd7, type: 2}
 --- !u!4 &1795493535482717231 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6c1a8cbbe1d66448f93ec53d1e0c0ef0, type: 3}

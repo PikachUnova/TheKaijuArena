@@ -11594,6 +11594,7 @@ MonoBehaviour:
   - {fileID: 739074623}
   - {fileID: 2003626582}
   - {fileID: 1963636770}
+  dialogueGoodLuck: {fileID: 11400000, guid: ed765c15dcaae48d7b34dd519fea336f, type: 2}
 --- !u!1001 &1133720556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12227,6 +12228,14 @@ PrefabInstance:
     - target: {fileID: 1831236408872361933, guid: 2de056201fce24b088b201841803556f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494824164290764033, guid: 2de056201fce24b088b201841803556f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.6298046
+      objectReference: {fileID: 0}
+    - target: {fileID: 2494824164290764033, guid: 2de056201fce24b088b201841803556f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.6474285
       objectReference: {fileID: 0}
     - target: {fileID: 5998186095115918233, guid: 2de056201fce24b088b201841803556f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -21527,6 +21536,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7318690158602608195}
     m_Modifications:
+    - target: {fileID: -2629188327830941326, guid: 64c197e30a88c48c2a3d417a31d7bda2, type: 3}
+      propertyPath: poofEffect
+      value: 
+      objectReference: {fileID: 2130422472490038205, guid: 41d7709b16458420e80a2351dbc65207, type: 3}
     - target: {fileID: -2629188327830941326, guid: 64c197e30a88c48c2a3d417a31d7bda2, type: 3}
       propertyPath: enemyPrefab
       value: 

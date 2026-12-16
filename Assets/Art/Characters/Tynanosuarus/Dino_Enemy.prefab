@@ -81,7 +81,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -94,15 +94,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -229,7 +220,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -242,15 +233,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -377,7 +359,7 @@ TrailRenderer:
   m_PreviewTimeScale: 1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.2
+    widthMultiplier: 0.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -390,15 +372,6 @@ TrailRenderer:
         weightedMode: 0
         inWeight: 0.33333334
         outWeight: 0.20224717
-      - serializedVersion: 3
-        time: 1
-        value: 0
-        inSlope: -0.57251436
-        outSlope: -0.57251436
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.1685394
-        outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
@@ -840,7 +813,7 @@ MonoBehaviour:
   shootCooldown: 2
   aimDuration: 0.5
   minNumberOfShots: 1
-  maxNumberOfShots: 2
+  maxNumberOfShots: 1
 --- !u!54 &5787269997678755860
 Rigidbody:
   m_ObjectHideFlags: 0

@@ -4,7 +4,7 @@ public class TutorialTrigger : MonoBehaviour
 {
     [SerializeField] private TutorialManager tutorialManager;
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         if (other.CompareTag("Player") && tutorialManager != null)
         {

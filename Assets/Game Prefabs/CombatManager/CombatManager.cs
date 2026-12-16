@@ -107,6 +107,7 @@ public class CombatManager : MonoBehaviour
         combatText.text = "GO!";
         hasStarted = true;
         player.GetComponent<PlayerMovement>().enabled = true;
+        player.GetComponent<PlayerMovement>().EnableMovement(true);
         StartNextWave();
         yield return new WaitForSeconds(1f);
         combatText.text = "";

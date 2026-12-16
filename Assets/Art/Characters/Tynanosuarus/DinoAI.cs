@@ -11,6 +11,8 @@ public class DinoAI : EnemyAI
     [SerializeField] protected int maxNumberOfShots = 3;
     protected float shootTimer = 0;
     protected bool tripleShot = false;
+    [SerializeField] protected int shootingSfxIndex = 0;
+    
 
     protected override void Start()
     {
@@ -33,7 +35,6 @@ public class DinoAI : EnemyAI
             case EnemyState.Idle:
 
                 SetMovement(0f);
-
                 if (distance <= detectionRange)
                     currentState = EnemyState.Chase;
                 break;
@@ -49,13 +50,9 @@ public class DinoAI : EnemyAI
                 SetMovement(0.5f);
 
                 if (distance <= attackRange)
-                
                     MeleeAttack();
-                
                 else if (distance >= rangedAttackRange && shootCooldown <= shootTimer)
-                
                     RangedAttack();
-                
                 break;
         }
     }
@@ -132,15 +129,13 @@ public class DinoAI : EnemyAI
         SetMovement(0f);
 
         int numShots = Random.Range(minNumberOfShots, maxNumberOfShots + 1);
-
-        // Aim at the player
-        Vector3 targetPosition;
+        
+        Vector3 targetPosition; // Aim at the player
         for (int i = 0; i < numShots; i++)
         {
             yield return new WaitForSeconds(aimDuration);
             targetPosition = new Vector3(player.position.x, transform.position.y, player.position.z);
             transform.LookAt(targetPosition);
-
             animator.Play("Shoot");
         }
 
@@ -156,7 +151,7 @@ public class DinoAI : EnemyAI
         // Spawn projectile
         if (fire != null && projectileSpawnPoint != null)
         {
-            AudioManager.audioManager.PlaySFX(0);
+            AudioManager.audioManager.PlaySFX(shootingSfxIndex);
             if (fireMuzzle != null)
             fireMuzzle.GetComponent<ParticleSystem>().Play();
 

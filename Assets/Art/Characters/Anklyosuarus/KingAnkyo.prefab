@@ -399,7 +399,7 @@ MonoBehaviour:
   frozenMaterial: {fileID: 2100000, guid: 5d90c5e6d79924629ad2b4507de2160a, type: 2}
   rollRange: 20
   rollSpeed: 20
-  rollDuration: 2
+  rollDuration: 1.4
   rollCooldown: 5
   tailRenderer: {fileID: 818686477139362572}
 --- !u!54 &3707765833372223709
@@ -441,8 +441,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd370b8e336474adf98576ab924b86db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  conversationIntro: {fileID: 0}
-  conversationDefeat: {fileID: 0}
+  dialogueIntro: {fileID: 0}
+  dialogueDefeat: {fileID: 0}
 --- !u!4 &8594803161983122238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2687547309033055303, guid: 48a336e77139649489f7d4366dad73a4, type: 3}
